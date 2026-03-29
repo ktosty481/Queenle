@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Queenle 🎵</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 40px;
+    }
+
+    h1 {
+      font-size: 40px;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 16px;
+      width: 250px;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 10px 15px;
+      font-size: 16px;
+      margin: 10px;
+      cursor: pointer;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+    }
+
+    #attempts {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>👑 Queenle</h1>
+  <p>Zgadnij utwór!</p>
+
+  <audio id="player" controls></audio>
+  <br>
+
+  <button onclick="playAudio()">▶️ Odtwórz</button>
+
+  <br>
+
+  <input id="guess" placeholder="Wpisz tytuł utworu">
+  <br>
+  <button onclick="checkGuess()">Sprawdź</button>
+
+  <div id="result"></div>
+  <div id="attempts"></div>
+
+  <script>
+    // 🔥 BAZA UTWORÓW (na razie przykładowe audio)
+    const songs = [
+      {
+        title: "bohemian rhapsody",
+        audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+      },
+      {
+        title: "we will rock you",
+        audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
+      }
+    ];
+
+    // 🎲 losowanie utworu
+    const currentSong = songs[Math.floor(Math.random() * songs.length)];
+
+    const player = document.getElementById("player");
+    const result = document.getElementById("result");
+    const attemptsDiv = document.getElementById("attempts");
+
+    let attempts = [];
+
+    // ustaw audio
+    player.src = currentSong.audio;
+
+    function playAudio() {
+      player.currentTime = 0;
+      player.play();
+    }
+
+    function checkGuess() {
+      const input = document.getElementById("guess");
+      const guess = input.value.toLowerCase().trim();
+
+      attempts.push(guess);
+      updateAttempts();
+
+      if (guess === currentSong.title) {
+        result.innerHTML = "✅ Dobrze!";
+        result.style.color = "lime";
+      } else {
+        result.innerHTML = "❌ Spróbuj jeszcze raz";
+        result.style.color = "red";
+      }
+
+      input.value = "";
+    }
+
+    function updateAttempts() {
+      attemptsDiv.innerHTML = "<b>Próby:</b><br>" + attempts.join("<br>");
+    }
+  </script>
+
+</body>
+</html>
